@@ -1,0 +1,15 @@
+<svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="96" height="96" fill="#1E1E1E"/>
+<g id="Group 424">
+<circle id="Ellipse 6" cx="48" cy="48" r="48" fill="#E6E6EE"/>
+<g id="user-circle-single--circle-geometric-human-person-single-user">
+<mask id="mask0_7_84" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+<path id="Vector_3" d="M48 96C74.51 96 96 74.51 96 48C96 21.4903 74.51 0 48 0C21.4903 0 0 21.4903 0 48C0 74.51 21.4903 96 48 96Z" fill="#E6E6EE"/>
+</mask>
+<g mask="url(#mask0_7_84)">
+<path id="Vector" d="M48 51.3846C58.196 51.3846 66.4615 43.1191 66.4615 32.9231C66.4615 22.7271 58.196 14.4615 48 14.4615C37.804 14.4615 29.5385 22.7271 29.5385 32.9231C29.5385 43.1191 37.804 51.3846 48 51.3846Z" fill="#757575"/>
+<path id="Vector_2" d="M-7 96C-1.25219 86.5333 6.82609 78.7091 16.4582 73.2811C26.0902 67.8515 36.9521 65 47.9999 65C59.0476 65 69.9095 67.8515 79.5416 73.2811C89.174 78.7091 97.2514 86.5333 103 96" fill="#757575"/>
+</g>
+</g>
+</g>
+</svg>

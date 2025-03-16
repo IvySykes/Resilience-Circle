@@ -1,0 +1,21 @@
+/* Webkit-based browsers (Chrome, Edge, Safari) */
+textarea::-webkit-scrollbar {
+  width: 8px; /* Adjust scrollbar width */
+  border-radius: 8px; /* Clipping effect */
+}
+
+textarea::-webkit-scrollbar-track {
+  background: transparent; /* Makes the track transparent */
+  border-radius: 8px;
+}
+
+textarea::-webkit-scrollbar-thumb {
+  background: #9747ff; /* Scrollbar color */
+  border-radius: 8px; /* Clipped edges */
+  border: 2px solid transparent; /* Keeps thumb inside textarea */
+  background-clip: padding-box;
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+  background: #7c39d4; /* Darker color on hover */
+}
