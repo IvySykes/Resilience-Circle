@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Button from "./Button";
 
 const SignupForm = () => {
   const [formData, setFormData] = useState({
@@ -28,7 +29,8 @@ const SignupForm = () => {
       if (!value) {
         error = "Password is required";
       } else if (!/(?=.*[A-Z])(?=.*[^a-zA-Z0-9])(?=.{8,})/.test(value)) {
-        error = "Password must be at least 8 characters, contain one uppercase letter, and one special character";
+        error =
+          "Password must be at least 8 characters, contain one uppercase letter, and one special character";
       }
     }
     setErrors((prevErrors) => ({ ...prevErrors, [name]: error }));
@@ -41,11 +43,23 @@ const SignupForm = () => {
   };
 
   const handleSubmit = (e) => {
+    console.log("Function is working");
     e.preventDefault();
     Object.keys(formData).forEach((key) => validate(key, formData[key]));
     if (!Object.values(errors).some((err) => err)) {
       alert("Form submitted successfully");
     }
+    fetch("http://localhost:3000/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(formData),
+    })
+      .then((response) => console.log(response.json()))
+      .then((data) => console.log(data))
+      .catch((error) => console.error("Error:", error));
+    console.log(FormData);
   };
 
   const inputStyle = {
@@ -55,11 +69,21 @@ const SignupForm = () => {
     borderRadius: "12px",
     border: "none",
     boxShadow: "0px 2px 12px rgba(61, 173, 255, 0.24)",
-    background: "radial-gradient(33.1% 66.21% at 24.74% 33.1%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 100%)",
+    background:
+      "radial-gradient(33.1% 66.21% at 24.74% 33.1%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 100%)",
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ width: "325px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
+    <form
+      style={{
+        width: "325px",
+        display: "flex",
+        flexDirection: "column",
+        gap: "24px",
+        alignItems: "center",
+        position: "relative",
+      }}
+    >
       {/* Username Field */}
       <div style={{ alignSelf: "stretch", position: "relative" }}>
         <input
@@ -75,7 +99,9 @@ const SignupForm = () => {
           onFocus={(e) => (e.target.style.outline = "2px solid #3DADFF")}
           onBlur={(e) => (e.target.style.outline = "none")}
         />
-        {errors.username && <p style={{ color: "red", fontSize: "12px" }}>{errors.username}</p>}
+        {errors.username && (
+          <p style={{ color: "red", fontSize: "12px" }}>{errors.username}</p>
+        )}
       </div>
 
       {/* Email Field */}
@@ -93,7 +119,9 @@ const SignupForm = () => {
           onFocus={(e) => (e.target.style.outline = "2px solid #3DADFF")}
           onBlur={(e) => (e.target.style.outline = "none")}
         />
-        {errors.email && <p style={{ color: "red", fontSize: "12px" }}>{errors.email}</p>}
+        {errors.email && (
+          <p style={{ color: "red", fontSize: "12px" }}>{errors.email}</p>
+        )}
       </div>
 
       {/* Password Field */}
@@ -111,18 +139,40 @@ const SignupForm = () => {
           onFocus={(e) => (e.target.style.outline = "2px solid #3DADFF")}
           onBlur={(e) => (e.target.style.outline = "none")}
         />
-        {errors.password && <p style={{ color: "red", fontSize: "12px" }}>{errors.password}</p>}
+        {errors.password && (
+          <p style={{ color: "red", fontSize: "12px" }}>{errors.password}</p>
+        )}
       </div>
-
-      {/* Submit Button */}
-      {/* <button type="submit" style={{
-        padding: "12px 24px",
-        borderRadius: "12px",
-        background: "blue",
-        color: "white",
-        border: "none",
-        cursor: "pointer"
-      }}>Sign Up</button> */}
+      <div style={{ width: 325, textAlign: "center" }}>
+        <span
+          style={{
+            color: "#08262B",
+            fontSize: 14,
+            fontFamily: "DM Sans",
+            fontWeight: 400,
+            lineHeight: "21px", // Ensure it's correctly formatted
+          }}
+        >
+          Already have an account?
+        </span>
+        <span
+          style={{
+            color: "#08262B",
+            fontSize: 14,
+            fontFamily: "DM Sans",
+            fontWeight: 600,
+            textDecoration: "underline",
+            lineHeight: "21px", // Consistent formatting
+          }}
+        >
+          Login
+        </span>
+      </div>
+      <Button
+        path="/step-2"
+        onClick={handleSubmit}
+        style={{ position: "absolute", bottom: "-100px" }}
+      />
     </form>
   );
 };

@@ -28,7 +28,8 @@ const SignupForm = () => {
       if (!value) {
         error = "Password is required";
       } else if (!/(?=.*[A-Z])(?=.*[^a-zA-Z0-9])(?=.{8,})/.test(value)) {
-        error = "Password must be at least 8 characters, contain one uppercase letter, and one special character";
+        error =
+          "Password must be at least 8 characters, contain one uppercase letter, and one special character";
       }
     }
     setErrors((prevErrors) => ({ ...prevErrors, [name]: error }));
@@ -54,12 +55,23 @@ const SignupForm = () => {
     padding: "12px 16px",
     borderRadius: "12px",
     border: "none",
-    background: "radial-gradient(44.64% 52.08% at 50% 93.75%, rgba(211, 189, 255, 0.32) 0%, rgba(211, 189, 255, 0.00) 100%), radial-gradient(50% 66.67% at 50% 0%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.00) 100%), radial-gradient(75.52% 151.04% at 50% 0%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.00) 100%)",
-    boxShadow: "1px 0px 8px 0px rgba(255, 255, 255, 0.12) inset, -1px 0px 8px 0px rgba(255, 255, 255, 0.12) inset, 0px 2px 12px 0px rgba(151, 71, 255, 0.24)",
+    background:
+      "radial-gradient(44.64% 52.08% at 50% 93.75%, rgba(211, 189, 255, 0.32) 0%, rgba(211, 189, 255, 0.00) 100%), radial-gradient(50% 66.67% at 50% 0%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.00) 100%), radial-gradient(75.52% 151.04% at 50% 0%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.00) 100%)",
+    boxShadow:
+      "1px 0px 8px 0px rgba(255, 255, 255, 0.12) inset, -1px 0px 8px 0px rgba(255, 255, 255, 0.12) inset, 0px 2px 12px 0px rgba(151, 71, 255, 0.24)",
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ width: "325px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
+    <form
+      onSubmit={handleSubmit}
+      style={{
+        width: "325px",
+        display: "flex",
+        flexDirection: "column",
+        gap: "24px",
+        alignItems: "center",
+      }}
+    >
       {/* Username Field */}
       <div style={{ alignSelf: "stretch", position: "relative" }}>
         <input
@@ -75,7 +87,9 @@ const SignupForm = () => {
           onFocus={(e) => (e.target.style.outline = "2px solid #9747FF")}
           onBlur={(e) => (e.target.style.outline = "none")}
         />
-        {errors.username && <p style={{ color: "red", fontSize: "12px" }}>{errors.username}</p>}
+        {errors.username && (
+          <p style={{ color: "red", fontSize: "12px" }}>{errors.username}</p>
+        )}
       </div>
 
       {/* Email Field */}
@@ -93,7 +107,9 @@ const SignupForm = () => {
           onFocus={(e) => (e.target.style.outline = "2px solid #9747FF")}
           onBlur={(e) => (e.target.style.outline = "none")}
         />
-        {errors.email && <p style={{ color: "red", fontSize: "12px" }}>{errors.email}</p>}
+        {errors.email && (
+          <p style={{ color: "red", fontSize: "12px" }}>{errors.email}</p>
+        )}
       </div>
 
       {/* Password Field */}
@@ -111,7 +127,9 @@ const SignupForm = () => {
           onFocus={(e) => (e.target.style.outline = "2px solid #9747FF")}
           onBlur={(e) => (e.target.style.outline = "none")}
         />
-        {errors.password && <p style={{ color: "red", fontSize: "12px" }}>{errors.password}</p>}
+        {errors.password && (
+          <p style={{ color: "red", fontSize: "12px" }}>{errors.password}</p>
+        )}
       </div>
 
       {/* Submit Button */}
