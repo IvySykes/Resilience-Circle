@@ -38,12 +38,31 @@ const SelectTags = () => {
   };
   return (
     <>
-      <div>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "flex-start",
+          gap: "12px",
+        }}
+      >
+        <span
+          style={{
+            color: "rgba(0, 0 , 0 , 0.8)",
+            fontFamily: "DM Sans",
+            fontSize: "16px",
+            fontStyle: "normal",
+            fontWeight: "500",
+            lineHeight: "24px",
+          }}
+        >
+          Select tags
+        </span>
         <div
           style={{
             display: "flex",
-            width: "448px",
-            height: "352px",
+            width: "100%",
+            // height: "352px",
             alignItems: "center",
             alignContent: "center",
             gap: "12px",
@@ -61,7 +80,7 @@ const SelectTags = () => {
                 alignItems: "center",
                 gap: "10px",
                 background: selectedOptions.includes(index)
-                  ? "rgba(255, 168, 219, 0.48)" // Selected background
+                  ? "rgba(255, 168, 219, 1)" // Selected background
                   : "none",
                 border: selectedOptions.includes(index)
                   ? "none" // Selected background
@@ -77,7 +96,7 @@ const SelectTags = () => {
                   fontFamily: "DM Sans",
                   fontSize: "16px",
                   fontStyle: "normal",
-                  fontWeight: "400",
+                  fontWeight: selectedOptions.includes(index) ? "500" : "400",
                   lineHeight: "24px",
                 }}
               >

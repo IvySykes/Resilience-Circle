@@ -115,6 +115,7 @@ const PostCard = ({ post, imageWidth = "100%" }) => {
         justifyContent: "center",
         alignItems: "flex-start",
         gap: "8px",
+        zIndex: "0",
       }}
     >
       <div>

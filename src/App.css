@@ -3,3 +3,12 @@ input {
   font-family: "DM Sans", sans-serif;
   font-size: 16px;
 }
+textarea::placeholder {
+  color: var(--Dark-Gray, #4f4e4e);
+  /* 16px-Regular */
+  font-family: "DM Sans";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px; /* 150% */
+}

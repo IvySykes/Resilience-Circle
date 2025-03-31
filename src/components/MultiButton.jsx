@@ -17,12 +17,8 @@ const MultiButton = ({
   const styles = {
     primary: {
       fontWeight: "600",
-      border: "0.6px solid var(--Dark-Green, #66D575)",
-      borderBottom: isHovered
-        ? "3px solid var(--Dark-Green, #66D575)"
-        : "0.6px solid var(--Dark-Green, #66D575)",
-      color: isClicked ? "white" : "var(--Black, rgba(0, 0, 0, 0.80))",
-      backgroundColor: isClicked ? "#008000" : "#66D575", // Change color on click
+      color: "var(--Black, rgba(0, 0, 0, 0.80))",
+      backgroundColor: isHovered ? "#66D575" : "#B3EFBD", // Change color on hover
       borderRadius: "100px",
     },
     outline: {
@@ -31,7 +27,7 @@ const MultiButton = ({
         ? "3px solid var(--Dark-Green, #66D575)"
         : "0.6px solid var(--Dark-Green, #66D575)",
       color: "var(--Black, rgba(0, 0, 0, 0.80))",
-      backgroundColor: isClicked ? "#B3EFBD" : "transparent",
+      backgroundColor: "transparent",
       borderRadius: "100px",
     },
   };
@@ -68,7 +64,7 @@ const MultiButton = ({
       fontWeight: "500",
     },
     large: {
-      padding: "12px 32px",
+      padding: "8px 32px",
       fontSize: "18px",
       fontFamily: "DM Sans",
       fontWeight: "500",
