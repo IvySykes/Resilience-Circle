@@ -2,12 +2,13 @@ import { useState } from "react";
 import {
   StarIcon,
   ChatBubbleOvalLeftEllipsisIcon,
-  ShareIcon,
   BookmarkIcon,
   FlagIcon,
   EllipsisHorizontalIcon,
+  ExclamationTriangleIcon,
 } from "@heroicons/react/24/outline";
 import MultiButton from "./MultiButton";
+import ShareButton from "./ShareButton";
 const commonGreenStyle = {
   backgroundColor: "#B3EFBD",
   color: "rgba(0,0,0,0.8)",
@@ -96,356 +97,415 @@ const PostCard = ({ post, imageWidth = "100%" }) => {
   const [shares, setShares] = useState(post?.shares || 0);
   const [starred, setStarred] = useState(false);
   const [currentImage, setCurrentImage] = useState(0);
+  const [isBookmarked, setIsBookmarked] = useState(false);
 
+  const handleClick = () => {
+    setIsBookmarked(!isBookmarked); // Toggle state
+    performFunction(); // Call your function here
+  };
+
+  const performFunction = () => {
+    console.log(isBookmarked ? "Removed from bookmarks" : "Added to bookmarks");
+  };
   return (
     <div
       style={{
-        width: post.width,
         display: "inline-flex",
-        padding: "12px",
         flexDirection: "column",
+        justifyContent: "center",
         alignItems: "flex-start",
-        gap: "24px",
-        borderRadius: "24px",
-        background: "var(--Gray, #E6E6EE)",
+        gap: "8px",
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-start",
-          gap: "16px",
-          alignSelf: "stretch",
-        }}
-      >
-        {/* Header */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            alignSelf: "stretch",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <img
-              src={post?.userImage}
-              alt="Profile Picture"
-              style={{ width: "40px", height: "40px", borderRadius: "100%" }}
-            />
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                alignItems: "flex-start",
-                gap: "2px",
-              }}
-            >
-              <p
-                style={{
-                  color: "var(--Black, rgba(0, 0, 0, 0.80))",
-                  fontFamily: "DM Sans",
-                  fontSize: "14px",
-                  fontStyle: "normal",
-                  fontWeight: "500",
-                  lineHeight: "21px",
-                }}
-              >
-                {post?.username}
-              </p>
-              <p
-                style={{
-                  color: "var(--Dark-Gray, #757575)",
-                  fontFamily: "DM Sans",
-                  fontSize: "14px",
-                  fontStyle: "normal",
-                  fontWeight: "400",
-                  lineHeight: "21px",
-                }}
-              >
-                {post?.time}
-              </p>
-            </div>
-          </div>
+      <div>
+        {post.triggerEnabled && (
           <div
             style={{
+              width: post.width,
               display: "flex",
-              justifyContent: "center",
+              padding: "8px 12px",
               alignItems: "center",
               gap: "8px",
+              borderRadius: "8px",
+              background: "rgba(255, 226, 153, 0.40)",
             }}
           >
-            <MultiButton
-              text={isClicked ? "Resonated" : "Resonate"} // Toggle text
-              icon={lotusIcon}
-              clickedIcon={filledLotusIcon}
-              variant="outline"
-              size="medium_iii"
-              onClick={() => setIsClicked(!isClicked)} // Toggle state
-            />
-            <EllipsisHorizontalIcon
+            <ExclamationTriangleIcon
               style={{
-                width: "28px",
-                height: "28px",
+                width: "24px",
+                height: "24px",
                 strokeWidth: "2px",
-                stroke: "var(--Dark-Gray, #757575)",
-                cursor: "pointer",
+                stroke: "var(--Schemes-Error, #B3261E)",
               }}
             />
+            <span
+              style={{
+                color: "var(--Black, rgba(0, 0, 0, 0.80))",
+                fontFamily: "DM Sans",
+                fontSize: "14px",
+                fontStyle: "normal",
+                fontWeight: "400",
+                lineHeight: "21px",
+              }}
+            >
+              {post.triggerMessage}
+            </span>
           </div>
-        </div>
-        {/* Content */}
+        )}
+      </div>
+      <div
+        style={{
+          width: post.width,
+          display: "inline-flex",
+          padding: "12px",
+          flexDirection: "column",
+          alignItems: "flex-start",
+          gap: "24px",
+          borderRadius: "24px",
+          background: "var(--Gray, #E6E6EE)",
+        }}
+      >
         <div
           style={{
             display: "flex",
             flexDirection: "column",
             alignItems: "flex-start",
-            gap: "12px",
+            gap: "16px",
+            alignSelf: "stretch",
           }}
         >
-          {post?.caption && (
-            <p
-              style={{
-                color: "var(--Black, rgba(0, 0, 0, 0.80))",
-                fontFamily: "DM Sans",
-                fontSize: "16px",
-                fontStyle: "normal",
-                fontWeight: "400",
-                lineHeight: "24px",
-              }}
-            >
-              {post.caption}
-            </p>
-          )}
-          {post?.images?.length > 0 && (
-            <div style={{ position: "relative" }}>
+          {/* Header */}
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              alignSelf: "stretch",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
               <img
-                src={post.images[currentImage]}
-                alt="Post"
-                style={{
-                  borderRadius: "16px",
-                  width: "100%",
-                  height: `calc(${imageWidth} * 5 / 4)`,
-                  objectFit: "cover",
-                }}
+                src={post?.userImage}
+                alt="Profile Picture"
+                style={{ width: "40px", height: "40px", borderRadius: "100%" }}
               />
-              {/* Image Dots */}
-              {post.images.length > 1 && (
-                <div
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "flex-start",
+                  gap: "2px",
+                }}
+              >
+                <p
                   style={{
-                    position: "absolute",
-                    bottom: "12px",
-                    left: "50%",
-                    transform: "translateX(-50%)",
-                    display: "flex",
-                    gap: "8px",
-                    justifyContent: "center",
-                    alignItems: "center",
+                    color: "var(--Black, rgba(0, 0, 0, 0.80))",
+                    fontFamily: "DM Sans",
+                    fontSize: "14px",
+                    fontStyle: "normal",
+                    fontWeight: "500",
+                    lineHeight: "21px",
                   }}
                 >
-                  {post.images.map((_, index) => (
-                    <div
-                      key={index}
-                      style={{
-                        width: currentImage === index ? "12px" : "8px",
-                        height: currentImage === index ? "12px" : "8px",
-                        borderRadius: "100%",
-                        backgroundColor:
-                          currentImage === index
-                            ? "var(--Dark-Blue, #3DADFF)"
-                            : "var(--Gray, #E6E6EE)",
-                        cursor: "pointer",
-                      }}
-                      onClick={() => setCurrentImage(index)}
-                    ></div>
-                  ))}
-                </div>
-              )}
+                  {post?.username}
+                </p>
+                <p
+                  style={{
+                    color: "var(--Dark-Gray, #757575)",
+                    fontFamily: "DM Sans",
+                    fontSize: "14px",
+                    fontStyle: "normal",
+                    fontWeight: "400",
+                    lineHeight: "21px",
+                  }}
+                >
+                  {post?.time}
+                </p>
+              </div>
             </div>
-          )}
-        </div>
-        {/* Tags */}
-        <div
-          style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}
-        >
-          {post?.tags?.map((tag, index) => (
-            <span
-              key={index}
+            <div
               style={{
                 display: "flex",
-                padding: "6px 16px",
                 justifyContent: "center",
                 alignItems: "center",
-                fontSize: "14px",
-                borderRadius: "100px",
-                color: "var(--Black, rgba(0, 0, 0, 0.80))",
-                fontFamily: "DM Sans",
-                fontStyle: "normal",
-                fontWeight: "400",
-                lineHeight: "21px",
-                ...tagColors[tag],
+                gap: "8px",
               }}
             >
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Actions */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          width: "100%",
-          justifyContent: "space-between",
-        }}
-      >
-        <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: "6px",
-              cursor: "pointer",
-            }}
-          >
-            <button
-              onClick={() => {
-                setStars(starred ? stars - 1 : stars + 1);
-                setStarred(!starred);
-              }}
-            >
-              {starred ? (
-                <StarIcon
-                  style={{
-                    cursor: "pointer",
-                    width: "28px",
-                    height: "28px",
-                    fill: "var(--Dark-Yellow, #FFC943)",
-                    stroke: "var(--Dark-Yellow, #FFC943)",
-                    strokeWidth: "1.6px",
-                  }}
-                />
-              ) : (
-                <StarIcon
-                  style={{
-                    cursor: "pointer",
-                    width: "28px",
-                    height: "28px",
-                    strokeWidth: "1.2px",
-                    stroke: "var(--Black, rgba(0, 0, 0, 0.80))",
-                  }}
-                />
-              )}
-            </button>
-            <span
-              style={{
-                color: "var(--Black, rgba(0, 0, 0, 0.80))",
-                fontFamily: "DM Sans",
-                fontSize: "16px",
-                fontStyle: "normal",
-                fontWeight: "400",
-                lineHeight: "24px",
-              }}
-            >
-              {stars}
-            </span>
-          </div>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: "6px",
-              cursor: "pointer",
-            }}
-          >
-            <ChatBubbleOvalLeftEllipsisIcon
-              style={{
-                width: "28px",
-                height: "28px",
-                strokeWidth: "1.2px",
-                stroke: "var(--Black, rgba(0, 0, 0, 0.80))",
-              }}
-            />
-            <span
-              style={{
-                color: "var(--Black, rgba(0, 0, 0, 0.80))",
-                fontFamily: "DM Sans",
-                fontSize: "16px",
-                fontStyle: "normal",
-                fontWeight: "400",
-                lineHeight: "24px",
-              }}
-            >
-              {post?.comments || 0}
-            </span>
-          </div>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: "6px",
-              cursor: "pointer",
-            }}
-          >
-            <button onClick={() => setShares(shares + 1)}>
-              <ShareIcon
+              <MultiButton
+                text={isClicked ? "Resonated" : "Resonate"} // Toggle text
+                icon={lotusIcon}
+                clickedIcon={filledLotusIcon}
+                variant="outline"
+                size="medium_iii"
+                onClick={() => setIsClicked(!isClicked)} // Toggle state
+              />
+              <EllipsisHorizontalIcon
                 style={{
+                  width: "28px",
+                  height: "28px",
+                  strokeWidth: "2px",
+                  stroke: "var(--Dark-Gray, #757575)",
                   cursor: "pointer",
-                  width: "24px",
-                  height: "24px",
-                  strokeWidth: "1.6px",
-                  stroke: "var(--Black, rgba(0, 0, 0, 0.80))",
                 }}
               />
-            </button>
-            <span
-              style={{
-                color: "var(--Black, rgba(0, 0, 0, 0.80))",
-                fontFamily: "DM Sans",
-                fontSize: "16px",
-                fontStyle: "normal",
-                fontWeight: "400",
-                lineHeight: "24px",
-              }}
-            >
-              {shares}
-            </span>
+            </div>
           </div>
-          <BookmarkIcon
+          {/* Content */}
+          <div
             style={{
-              cursor: "pointer",
-              width: "24px",
-              height: "24px",
-              strokeWidth: "1.4px",
-              stroke: "var(--Black, rgba(0, 0, 0, 0.80))",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-start",
+              gap: "12px",
             }}
-          />
+          >
+            {post?.caption && (
+              <p
+                style={{
+                  color: "var(--Black, rgba(0, 0, 0, 0.80))",
+                  fontFamily: "DM Sans",
+                  fontSize: "16px",
+                  fontStyle: "normal",
+                  fontWeight: "400",
+                  lineHeight: "24px",
+                }}
+              >
+                {post.caption}
+              </p>
+            )}
+            {post?.images?.length > 0 && (
+              <div style={{ position: "relative" }}>
+                <img
+                  src={post.images[currentImage]}
+                  alt="Post"
+                  style={{
+                    borderRadius: "16px",
+                    width: "100%",
+                    height: `calc(${imageWidth} * 5 / 4)`,
+                    objectFit: "cover",
+                  }}
+                />
+                {/* Image Dots */}
+                {post.images.length > 1 && (
+                  <div
+                    style={{
+                      position: "absolute",
+                      bottom: "12px",
+                      left: "50%",
+                      transform: "translateX(-50%)",
+                      display: "flex",
+                      gap: "8px",
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                  >
+                    {post.images.map((_, index) => (
+                      <div
+                        key={index}
+                        style={{
+                          width: currentImage === index ? "12px" : "8px",
+                          height: currentImage === index ? "12px" : "8px",
+                          borderRadius: "100%",
+                          backgroundColor:
+                            currentImage === index
+                              ? "var(--Dark-Blue, #3DADFF)"
+                              : "var(--Gray, #E6E6EE)",
+                          cursor: "pointer",
+                        }}
+                        onClick={() => setCurrentImage(index)}
+                      ></div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+          {/* Tags */}
+          <div
+            style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}
+          >
+            {post?.tags?.map((tag, index) => (
+              <span
+                key={index}
+                style={{
+                  display: "flex",
+                  padding: "6px 16px",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  fontSize: "14px",
+                  borderRadius: "100px",
+                  color: "var(--Black, rgba(0, 0, 0, 0.80))",
+                  fontFamily: "DM Sans",
+                  fontStyle: "normal",
+                  fontWeight: "400",
+                  lineHeight: "21px",
+                  ...tagColors[tag],
+                }}
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
+
+        {/* Actions */}
         <div
           style={{
             display: "flex",
-            padding: "8px",
             alignItems: "center",
-            borderRadius: "100px",
-            background: "rgba(255, 184, 168, 0.72)",
-            cursor: "pointer",
+            width: "100%",
+            justifyContent: "space-between",
           }}
         >
-          <FlagIcon
+          <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: "6px",
+                cursor: "pointer",
+              }}
+            >
+              <button
+                onClick={() => {
+                  setStars(starred ? stars - 1 : stars + 1);
+                  setStarred(!starred);
+                }}
+              >
+                {starred ? (
+                  <StarIcon
+                    style={{
+                      cursor: "pointer",
+                      width: "28px",
+                      height: "28px",
+                      fill: "var(--Dark-Yellow, #FFC943)",
+                      stroke: "var(--Dark-Yellow, #FFC943)",
+                      strokeWidth: "1.6px",
+                    }}
+                  />
+                ) : (
+                  <StarIcon
+                    style={{
+                      cursor: "pointer",
+                      width: "28px",
+                      height: "28px",
+                      strokeWidth: "1.2px",
+                      stroke: "var(--Black, rgba(0, 0, 0, 0.80))",
+                    }}
+                  />
+                )}
+              </button>
+              <span
+                style={{
+                  color: "var(--Black, rgba(0, 0, 0, 0.80))",
+                  fontFamily: "DM Sans",
+                  fontSize: "16px",
+                  fontStyle: "normal",
+                  fontWeight: "400",
+                  lineHeight: "24px",
+                }}
+              >
+                {stars}
+              </span>
+            </div>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: "6px",
+                cursor: "pointer",
+              }}
+            >
+              <ChatBubbleOvalLeftEllipsisIcon
+                style={{
+                  width: "28px",
+                  height: "28px",
+                  strokeWidth: "1.2px",
+                  stroke: "var(--Black, rgba(0, 0, 0, 0.80))",
+                }}
+              />
+              <span
+                style={{
+                  color: "var(--Black, rgba(0, 0, 0, 0.80))",
+                  fontFamily: "DM Sans",
+                  fontSize: "16px",
+                  fontStyle: "normal",
+                  fontWeight: "400",
+                  lineHeight: "24px",
+                }}
+              >
+                {post?.comments || 0}
+              </span>
+            </div>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: "6px",
+                cursor: "pointer",
+              }}
+            >
+              <ShareButton postId={post.id} />
+              <span
+                style={{
+                  color: "var(--Black, rgba(0, 0, 0, 0.80))",
+                  fontFamily: "DM Sans",
+                  fontSize: "16px",
+                  fontStyle: "normal",
+                  fontWeight: "400",
+                  lineHeight: "24px",
+                }}
+              >
+                {shares}
+              </span>
+            </div>
+            <div onClick={handleClick} style={{ cursor: "pointer" }}>
+              {isBookmarked ? (
+                <BookmarkIcon
+                  style={{
+                    width: "24px",
+                    height: "24px",
+                    strokeWidth: "1.8px",
+                    stroke: "var(--Dark-Teal, #5AD8CC)", // Change stroke color
+                    fill: "var(--Dark-Teal, #5AD8CC)", // Add fill when active
+                  }}
+                />
+              ) : (
+                <BookmarkIcon
+                  style={{
+                    width: "24px",
+                    height: "24px",
+                    strokeWidth: "1.4px",
+                    stroke: "var(--Black, rgba(0, 0, 0, 0.80))",
+                    fill: "none",
+                  }}
+                />
+              )}
+            </div>
+          </div>
+          <div
             style={{
-              width: "20px",
-              height: "20px",
-              strokeWidth: "1.4px",
-              stroke: "var(--Black, rgba(0, 0, 0, 0.80))",
+              display: "flex",
+              padding: "8px",
+              alignItems: "center",
+              borderRadius: "100px",
+              background: "rgba(255, 184, 168, 0.72)",
+              cursor: "pointer",
             }}
-          />
+          >
+            <FlagIcon
+              style={{
+                width: "20px",
+                height: "20px",
+                strokeWidth: "1.4px",
+                stroke: "var(--Black, rgba(0, 0, 0, 0.80))",
+              }}
+            />
+          </div>
         </div>
       </div>
     </div>

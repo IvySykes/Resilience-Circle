@@ -7,6 +7,7 @@ const SignupForm = () => {
     email: "",
     password: "",
   });
+
   const [errors, setErrors] = useState({});
 
   const validate = (name, value) => {
@@ -33,35 +34,77 @@ const SignupForm = () => {
           "Password must be at least 8 characters, contain one uppercase letter, and one special character";
       }
     }
-    setErrors((prevErrors) => ({ ...prevErrors, [name]: error }));
+    return error;
   };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
-    validate(name, value);
+
+    // Validate field on change
+    setErrors((prevErrors) => ({
+      ...prevErrors,
+      [name]: validate(name, value),
+    }));
   };
 
   const handleSubmit = (e) => {
-    console.log("Function is working");
-    e.preventDefault();
-    Object.keys(formData).forEach((key) => validate(key, formData[key]));
-    if (!Object.values(errors).some((err) => err)) {
-      alert("Form submitted successfully");
+    e.preventDefault(); // Prevent default form submission
+
+    let newErrors = {}; // Temporary error object to store validation results
+
+    // Validate all fields and store errors
+    Object.keys(formData).forEach((key) => {
+      let error = "";
+      if (key === "username") {
+        if (!formData[key]) {
+          error = "Username is required";
+        } else if (formData[key].length < 5) {
+          error = "Username must be at least 5 characters long";
+        }
+      }
+      if (key === "email") {
+        if (!formData[key]) {
+          error = "Email is required";
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData[key])) {
+          error = "Invalid email format";
+        }
+      }
+      if (key === "password") {
+        if (!formData[key]) {
+          error = "Password is required";
+        } else if (
+          !/(?=.*[A-Z])(?=.*[^a-zA-Z0-9])(?=.{8,})/.test(formData[key])
+        ) {
+          error =
+            "Password must be at least 8 characters, contain one uppercase letter, and one special character";
+        }
+      }
+      if (error) {
+        newErrors[key] = error;
+      }
+    });
+
+    // Update errors state
+    setErrors(newErrors);
+
+    // If there are any errors, stop submission
+    if (Object.keys(newErrors).length > 0) {
+      return; // Exit function, preventing submission
     }
+
+    // If no errors, proceed with submission
+    alert("Form submitted successfully");
+
     fetch("http://localhost:3000/submit", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(formData),
     })
-      .then((response) => console.log(response.json()))
+      .then((response) => response.json())
       .then((data) => console.log(data))
       .catch((error) => console.error("Error:", error));
-    console.log(FormData);
   };
-
   const inputStyle = {
     width: "100%",
     height: "48px",
@@ -83,6 +126,7 @@ const SignupForm = () => {
         alignItems: "center",
         position: "relative",
       }}
+      onSubmit={handleSubmit} // Attach handleSubmit to form
     >
       {/* Username Field */}
       <div style={{ alignSelf: "stretch", position: "relative" }}>
@@ -143,34 +187,18 @@ const SignupForm = () => {
           <p style={{ color: "red", fontSize: "12px" }}>{errors.password}</p>
         )}
       </div>
-      <div style={{ width: 325, textAlign: "center" }}>
-        <span
-          style={{
-            color: "#08262B",
-            fontSize: 14,
-            fontFamily: "DM Sans",
-            fontWeight: 400,
-            lineHeight: "21px", // Ensure it's correctly formatted
-          }}
-        >
-          Already have an account?
-        </span>
-        <span
-          style={{
-            color: "#08262B",
-            fontSize: 14,
-            fontFamily: "DM Sans",
-            fontWeight: 600,
-            textDecoration: "underline",
-            lineHeight: "21px", // Consistent formatting
-          }}
-        >
-          Login
-        </span>
-      </div>
+
       <Button
         path="/step-2"
-        onClick={handleSubmit}
+        onClick={(e) => {
+          e.preventDefault(); // Stop navigation
+          handleSubmit(e); // Run validation first
+
+          // Allow navigation only if no errors exist
+          if (Object.keys(errors).length === 0) {
+            window.location.href = "/step-2"; // Manually navigate after validation
+          }
+        }}
         style={{ position: "absolute", bottom: "-100px" }}
       />
     </form>

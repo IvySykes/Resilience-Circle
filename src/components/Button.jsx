@@ -7,10 +7,17 @@ const Button = ({ path, onClick, ...props }) => {
 
   const handleClick = (e) => {
     if (onClick) {
-      e.preventDefault(); // Prevents default form submission
-      onClick(e); // Calls the form submission function
+      e.preventDefault(); // Stop default form submission
+      onClick(e); // Calls form validation
     }
-    navigate(path); // Navigates only if no validation errors
+
+    // Wait for validation errors to update before navigating
+    setTimeout(() => {
+      const formErrors = document.querySelectorAll("p[style*='color: red']");
+      if (formErrors.length === 0) {
+        navigate(path); // Navigate only if there are no errors
+      }
+    }, 100); // Delay to ensure errors are updated
   };
 
   return (
