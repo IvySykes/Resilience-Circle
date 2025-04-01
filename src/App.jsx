@@ -7,6 +7,8 @@ import { UserProvider } from "./context/UserContext";
 import Homepage from "./pages/Homepage";
 import LeftSidebar from "./components/LeftSidebar";
 import PostModal from "./components/PostModal";
+import ProfilePage from "./pages/ProfilePage";
+import Navbar from "./components/Navbar";
 function App() {
   return (
     <UserProvider>
@@ -21,15 +23,8 @@ function App() {
             }
           />
           <Route path="/Practitioner/*" element={<PractitionerSignUp />} />
-          <Route
-            path="/Homepage"
-            element={
-              <>
-                <Homepage /> <LeftSidebar />
-              </>
-            }
-          />
-          <Route path="/Community" element={<Homepage />} />
+          <Route path="/Homepage" element={<Homepage />} />
+          <Route path="/Profile/Posts" element={<ProfilePage />} />
         </Routes>
       </Router>
     </UserProvider>
