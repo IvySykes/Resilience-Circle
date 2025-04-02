@@ -17,7 +17,7 @@ const ProfileNavigation = () => {
         borderRadius: "14px",
         background: "var(--Gray, #E6E6EE)",
         position: "absolute",
-        left: "897px",
+        left: "533px",
         top: "374px",
       }}
     >

@@ -3,18 +3,37 @@ import SelectTags from "./SelectTags";
 import { XMarkIcon, PhotoIcon } from "@heroicons/react/24/outline";
 import { useUser } from "../context/UserContext";
 import MultiButton from "./MultiButton";
-
+import { usePost } from "../context/PostContext";
 const PostModal = ({ onClose }) => {
   const { user } = useUser();
+  const { addPost } = usePost();
   const fileInputRef = useRef(null);
   const [caption, setCaption] = useState("");
   const [images, setImages] = useState([]);
   const [triggerOn, setTriggerOn] = useState(false);
-
+  const [selectedTags, setSelectedTags] = useState([]);
   const handleImageUpload = (event) => {
     const files = Array.from(event.target.files);
     const imageUrls = files.map((file) => URL.createObjectURL(file));
     setImages([...images, ...imageUrls]);
+  };
+
+  const handlePost = () => {
+    // Create a new post object
+    const newPost = {
+      id: Date.now(), // Unique ID for the post
+      caption,
+      images,
+      triggerOn, // Store trigger state in the post
+      tags: selectedTags, // Include selected tags
+      // stars,
+      // shares,
+      // comments,
+    };
+
+    // Add the post to the profile page (or any relevant pages)
+    addPost(newPost);
+    onClose(); // Close the modal after posting
   };
 
   return (
@@ -154,6 +173,9 @@ const PostModal = ({ onClose }) => {
               width: "100%",
               resize: "none",
               overflow: "hidden",
+              fontFamily: "DM Sans",
+              fontSize: "16px",
+              color: "rgba(0,0,0,0.8)",
             }}
             rows="1"
           />
@@ -230,7 +252,7 @@ const PostModal = ({ onClose }) => {
               ))}
             </div>
           )}
-          <SelectTags />
+          <SelectTags setSelectedTags={setSelectedTags} />
           <div
             style={{
               display: "flex",
@@ -286,7 +308,12 @@ const PostModal = ({ onClose }) => {
                 ></div>
               </div>
             </div>
-            <MultiButton text="Post" size="large" variant="primary" />
+            <MultiButton
+              text="Post"
+              size="large"
+              variant="primary"
+              onClick={handlePost}
+            />
           </div>
         </div>
         <div

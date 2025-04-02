@@ -258,7 +258,7 @@ const Navbar = () => {
             >
               <SearchBar onSearch={handleSearch} />
               <NavLink
-                to="/Profile/Posts"
+                to="/Profile"
                 style={({ isActive }) => ({
                   display: "inline-block",
                   borderRadius: "50%",

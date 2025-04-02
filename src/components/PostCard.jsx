@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import {
   StarIcon,
   ChatBubbleOvalLeftEllipsisIcon,
@@ -9,57 +9,8 @@ import {
 } from "@heroicons/react/24/outline";
 import MultiButton from "./MultiButton";
 import ShareButton from "./ShareButton";
-const commonGreenStyle = {
-  backgroundColor: "#B3EFBD",
-  color: "rgba(0,0,0,0.8)",
-};
-const commonTealStyle = {
-  backgroundColor: "#B3F4EF",
-  color: "rgba(0,0,0,0.8)",
-};
-const commonBlueStyle = {
-  backgroundColor: "#A8DAFF",
-  color: "rgba(0,0,0,0.8)",
-};
-const commonVioletStyle = {
-  backgroundColor: "#D3BDFF",
-  color: "rgba(0,0,0,0.8)",
-};
-const commonPinkStyle = {
-  backgroundColor: "#FFA8DB",
-  color: "rgba(0,0,0,0.8)",
-};
-const commonOrangeStyle = {
-  backgroundColor: "#FFD3A8",
-  color: "rgba(0,0,0,0.8)",
-};
-const commonYellowStyle = {
-  backgroundColor: "#FFE299",
-  color: "rgba(0,0,0,0.8)",
-};
-const tagColors = {
-  GrowthMindset: commonGreenStyle,
-  StayMotivated: commonGreenStyle,
-  YouCan: commonGreenStyle,
-  HealingJourney: commonBlueStyle,
-  Recovery: commonBlueStyle,
-  EmotionalHealing: commonBlueStyle,
-  JournalThoughts: commonTealStyle,
-  InnerVoice: commonTealStyle,
-  SelfReflection: commonTealStyle,
-  MentalWellness: commonVioletStyle,
-  StayStrong: commonVioletStyle,
-  EmotionalBalance: commonVioletStyle,
-  SafeSpace: commonPinkStyle,
-  YouAreNotAlone: commonPinkStyle,
-  ShareYourStory: commonPinkStyle,
-  SelfCare: commonOrangeStyle,
-  HolisticWellness: commonOrangeStyle,
-  MindBodyBalance: commonOrangeStyle,
-  InnerPeace: commonYellowStyle,
-  SpiritualAwakening: commonYellowStyle,
-  EnergyHealing: commonYellowStyle,
-};
+import Tag from "./Tag";
+import { useBookmark } from "../context/BookmarkContext";
 const filledLotusIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -97,16 +48,9 @@ const PostCard = ({ post, imageWidth = "100%" }) => {
   const [shares, setShares] = useState(post?.shares || 0);
   const [starred, setStarred] = useState(false);
   const [currentImage, setCurrentImage] = useState(0);
-  const [isBookmarked, setIsBookmarked] = useState(false);
+  const { bookmarkedPosts, toggleBookmark } = useBookmark();
+  const isBookmarked = bookmarkedPosts.some((p) => p.id === post.id);
 
-  const handleClick = () => {
-    setIsBookmarked(!isBookmarked); // Toggle state
-    performFunction(); // Call your function here
-  };
-
-  const performFunction = () => {
-    console.log(isBookmarked ? "Removed from bookmarks" : "Added to bookmarks");
-  };
   return (
     <div
       style={{
@@ -327,25 +271,7 @@ const PostCard = ({ post, imageWidth = "100%" }) => {
             style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}
           >
             {post?.tags?.map((tag, index) => (
-              <span
-                key={index}
-                style={{
-                  display: "flex",
-                  padding: "6px 16px",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  fontSize: "14px",
-                  borderRadius: "100px",
-                  color: "var(--Black, rgba(0, 0, 0, 0.80))",
-                  fontFamily: "DM Sans",
-                  fontStyle: "normal",
-                  fontWeight: "400",
-                  lineHeight: "21px",
-                  ...tagColors[tag],
-                }}
-              >
-                {tag}
-              </span>
+              <Tag key={index} name={tag} />
             ))}
           </div>
         </div>
@@ -464,15 +390,18 @@ const PostCard = ({ post, imageWidth = "100%" }) => {
                 {shares}
               </span>
             </div>
-            <div onClick={handleClick} style={{ cursor: "pointer" }}>
+            <div
+              onClick={() => toggleBookmark(post)}
+              style={{ cursor: "pointer" }}
+            >
               {isBookmarked ? (
                 <BookmarkIcon
                   style={{
                     width: "24px",
                     height: "24px",
                     strokeWidth: "1.8px",
-                    stroke: "var(--Dark-Teal, #5AD8CC)", // Change stroke color
-                    fill: "var(--Dark-Teal, #5AD8CC)", // Add fill when active
+                    stroke: "#5AD8CC",
+                    fill: "#5AD8CC", // Filled when bookmarked
                   }}
                 />
               ) : (
@@ -481,7 +410,7 @@ const PostCard = ({ post, imageWidth = "100%" }) => {
                     width: "24px",
                     height: "24px",
                     strokeWidth: "1.4px",
-                    stroke: "var(--Black, rgba(0, 0, 0, 0.80))",
+                    stroke: "rgba(0, 0, 0, 0.80)",
                     fill: "none",
                   }}
                 />
