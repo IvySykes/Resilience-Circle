@@ -1,4 +1,5 @@
 import { useState, useContext } from "react";
+import { useResonance } from "../context/ResonanceContext";
 import {
   StarIcon,
   ChatBubbleOvalLeftEllipsisIcon,
@@ -40,8 +41,9 @@ const lotusIcon = () => (
     />
   </svg>
 );
-const PostCard = ({ post, imageWidth = "100%" }) => {
-  const [isClicked, setIsClicked] = useState(false);
+const PostCard = ({ postId, post, imageWidth = "100%" }) => {
+  const { toggleResonance, isPostResonated } = useResonance();
+  const isClicked = isPostResonated(postId);
   if (!post) return null; // Prevents errors if post is undefined
 
   const [stars, setStars] = useState(post?.stars || 0);
@@ -50,7 +52,6 @@ const PostCard = ({ post, imageWidth = "100%" }) => {
   const [currentImage, setCurrentImage] = useState(0);
   const { bookmarkedPosts, toggleBookmark } = useBookmark();
   const isBookmarked = bookmarkedPosts.some((p) => p.id === post.id);
-
   return (
     <div
       style={{
@@ -178,12 +179,12 @@ const PostCard = ({ post, imageWidth = "100%" }) => {
               }}
             >
               <MultiButton
-                text={isClicked ? "Resonated" : "Resonate"} // Toggle text
+                text={isClicked ? "Resonated" : "Resonate"}
                 icon={lotusIcon}
                 clickedIcon={filledLotusIcon}
                 variant="outline"
                 size="medium_iii"
-                onClick={() => setIsClicked(!isClicked)} // Toggle state
+                onClick={() => toggleResonance(postId)}
               />
               <EllipsisHorizontalIcon
                 style={{

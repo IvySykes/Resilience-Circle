@@ -10,15 +10,34 @@ import { useBookmark } from "../context/BookmarkContext";
 import Tag from "../components/Tag";
 import MultiButton from "../components/MultiButton";
 import PostCard from "../components/PostCard";
+import MoodTracker from "../components/MoodTracker";
 const ProfileLayout = () => {
   console.log("Rendering ProfileLayout");
   return (
     <div>
       <Navbar />
-      <ProfileCard />
       <LeftSidebar />
-      <ProfileNavigation />
-      <Outlet /> {/* This will render the nested routes */}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "24px",
+          width: "794px",
+          margin: "auto auto 40px 533px",
+          paddingTop: "120px",
+        }}
+      >
+        <ProfileCard />
+        <div style={{ display: "flex", gap: "24px" }}>
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "24px" }}
+          >
+            <ProfileNavigation />
+            <Outlet /> {/* This will render the nested routes */}
+          </div>
+          <MoodTracker />
+        </div>
+      </div>
     </div>
   );
 };
@@ -38,9 +57,9 @@ const ProfilePage = () => {
             <div
               style={{
                 width: "430px",
-                position: "absolute",
-                left: "533px",
-                top: "446px",
+                // position: "absolute",
+                // left: "533px",
+                // top: "446px",
               }}
             >
               <div
@@ -59,6 +78,7 @@ const ProfilePage = () => {
                       fontStyle: "normal",
                       fontWeight: "500",
                       lineHeight: "24px",
+                      width: "430px",
                     }}
                   >
                     No posts yet
@@ -231,9 +251,9 @@ const ProfilePage = () => {
             <div
               style={{
                 width: "430px",
-                position: "absolute",
-                left: "533px",
-                top: "446px",
+                // position: "absolute",
+                // left: "533px",
+                // top: "446px",
               }}
             >
               <div

@@ -16,9 +16,9 @@ const ProfileNavigation = () => {
         alignItems: "center",
         borderRadius: "14px",
         background: "var(--Gray, #E6E6EE)",
-        position: "absolute",
-        left: "533px",
-        top: "374px",
+        // position: "absolute",
+        // left: "533px",
+        // top: "374px",
       }}
     >
       <NavLink
@@ -42,7 +42,7 @@ const ProfileNavigation = () => {
               style={{
                 width: "24px",
                 height: "24px",
-                strokwWidth: isActive ? "1.8px" : "1.6px",
+                strokwWidth: isActive ? "1.2px" : "1px",
                 stroke: isActive
                   ? "var(--Gray, #E6E6EE)"
                   : "var(--Black, rgba(0, 0, 0, 0.80))",

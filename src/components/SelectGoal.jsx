@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useGoal } from "../context/GoalProvider";
 const options = [
   "Self Healing",
   "Mindfulness growth",
@@ -7,10 +8,9 @@ const options = [
   "Other",
 ];
 const SelectGoal = () => {
-  const [selectedOptions, setSelectedOptions] = useState([]); // Store selected items as an array
-
+  const { selectedGoals, setSelectedGoals } = useGoal();
   const handleClick = (index) => {
-    setSelectedOptions((prev) => {
+    setSelectedGoals((prev) => {
       if (prev.includes(index)) {
         // If already selected, remove it
         return prev.filter((item) => item !== index);
@@ -21,6 +21,7 @@ const SelectGoal = () => {
       return prev; // Otherwise, do nothing (limit reached)
     });
   };
+  // const [option1, option2, option3] = setSelectedOptions;
   return (
     <>
       <div
@@ -83,7 +84,7 @@ const SelectGoal = () => {
                 paddingRight: 16,
                 paddingTop: 12,
                 paddingBottom: 12,
-                background: selectedOptions.includes(index)
+                background: selectedGoals.includes(index)
                   ? "var(--Dark-Blue, #3DADFF)" // Selected background
                   : "radial-gradient(ellipse 52.08% 44.64% at 50.00% 93.75%, rgba(168, 218, 255, 0.32) 0%, rgba(168, 218, 255, 0) 100%), radial-gradient(ellipse 66.67% 50.00% at 50.00% -0.00%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 100%), radial-gradient(ellipse 151.04% 75.52% at 50.00% 0.00%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 100%)",
                 boxShadow: "0px 2px 12px rgba(61, 173, 255, 0.24)",

@@ -1,15 +1,45 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useUser } from "../context/UserContext";
+import { useGoal } from "../context/GoalProvider";
+import { useResonance } from "../context/ResonanceContext";
 import {
   EllipsisHorizontalIcon,
   LockClosedIcon,
   GlobeAltIcon,
 } from "@heroicons/react/24/outline";
 import MultiButton from "./MultiButton";
+const options = [
+  "Self Healing",
+  "Mindfulness Growth",
+  "Community Support",
+  "Personal Transformation",
+  "Other",
+];
 const ProfileCard = () => {
   const { user } = useUser();
   const [triggerOn, setTriggerOn] = useState(false);
   const [selected, setSelected] = useState("private");
+  const { selectedGoals } = useGoal();
+  const [User, setUser] = useState({ username: "", email: "" });
+  const { pendingResonances } = useResonance();
+  useEffect(() => {
+    const email = localStorage.getItem("userEmail");
+
+    if (!email) {
+      console.warn("No user email found in localStorage");
+      return;
+    }
+
+    fetch(`http://localhost:3000/Profile/Posts?email=${email}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setUser({ username: data.username, email: data.email });
+      })
+      .catch((err) => {
+        console.error("Failed to fetch user data:", err);
+      });
+  }, []);
+
   return (
     <div
       style={{
@@ -19,9 +49,9 @@ const ProfileCard = () => {
         gap: "24px",
         borderRadius: "24px",
         background: "var(--Gray, #E6E6EE)",
-        position: "absolute",
-        top: "120px",
-        left: "533px",
+        // position: "absolute",
+        // top: "120px",
+        // left: "533px",
       }}
     >
       <img
@@ -70,7 +100,7 @@ const ProfileCard = () => {
                 lineHeight: "36px",
               }}
             >
-              InnerGlow
+              {User.username}
             </span>
             <div
               style={{
@@ -145,7 +175,7 @@ const ProfileCard = () => {
                     lineHeight: "27px",
                   }}
                 >
-                  0 pending resonances
+                  {pendingResonances} pending resonances
                 </span>
               </div>
             </div>
@@ -157,80 +187,51 @@ const ProfileCard = () => {
                 gap: "8px",
               }}
             >
-              <span
-                style={{
-                  color: "var(--Black, rgba(0, 0, 0, 0.80))",
-                  fontFamily: "DM Sans",
-                  fontSize: "16px",
-                  fontStyle: "normal",
-                  fontWeight: "400",
-                  lineHeight: "24px",
-                }}
-              >
-                Goals
-              </span>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "flex-start",
-                  gap: "12px",
-                }}
-              >
-                <span
-                  style={{
-                    display: "flex",
-                    padding: "6px 12px",
-                    alignItems: "center",
-                    gap: "12px",
-                    borderRadius: "100px",
-                    border: "1px solid var(--Dark-Gray, #757575)",
-                    color: "var(--Black, rgba(0, 0, 0, 0.80))",
-                    fontFamily: "DM Sans",
-                    fontSize: "16px",
-                    fontStyle: "normal",
-                    fontWeight: "400",
-                    lineHeight: "24px",
-                  }}
-                >
-                  Mindfulness growth
-                </span>
-                <span
-                  style={{
-                    display: "flex",
-                    padding: "6px 12px",
-                    alignItems: "center",
-                    gap: "12px",
-                    borderRadius: "100px",
-                    border: "1px solid var(--Dark-Gray, #757575)",
-                    color: "var(--Black, rgba(0, 0, 0, 0.80))",
-                    fontFamily: "DM Sans",
-                    fontSize: "16px",
-                    fontStyle: "normal",
-                    fontWeight: "400",
-                    lineHeight: "24px",
-                  }}
-                >
-                  Community support
-                </span>
-                <span
-                  style={{
-                    display: "flex",
-                    padding: "6px 12px",
-                    alignItems: "center",
-                    gap: "12px",
-                    borderRadius: "100px",
-                    border: "1px solid var(--Dark-Gray, #757575)",
-                    color: "var(--Black, rgba(0, 0, 0, 0.80))",
-                    fontFamily: "DM Sans",
-                    fontSize: "16px",
-                    fontStyle: "normal",
-                    fontWeight: "400",
-                    lineHeight: "24px",
-                  }}
-                >
-                  Personal transformation
-                </span>
-              </div>
+              {selectedGoals.length > 0 && (
+                <>
+                  <span
+                    style={{
+                      color: "var(--Black, rgba(0, 0, 0, 0.80))",
+                      fontFamily: "DM Sans",
+                      fontSize: "16px",
+                      fontStyle: "normal",
+                      fontWeight: "400",
+                      lineHeight: "24px",
+                    }}
+                  >
+                    Goals
+                  </span>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: "12px",
+                    }}
+                  >
+                    {selectedGoals.map((index) => (
+                      <span
+                        key={index}
+                        style={{
+                          display: "flex",
+                          padding: "6px 12px",
+                          alignItems: "center",
+                          gap: "12px",
+                          borderRadius: "100px",
+                          border: "1px solid var(--Dark-Gray, #757575)",
+                          color: "var(--Black, rgba(0, 0, 0, 0.80))",
+                          fontFamily: "DM Sans",
+                          fontSize: "16px",
+                          fontStyle: "normal",
+                          fontWeight: "400",
+                          lineHeight: "24px",
+                        }}
+                      >
+                        {options[index]}
+                      </span>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>

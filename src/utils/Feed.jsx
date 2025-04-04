@@ -121,7 +121,7 @@ const Feed = () => {
       }}
     >
       {posts.map((post) => (
-        <PostCard key={post.id} post={post} />
+        <PostCard key={post.id} postId={post.id} post={post} />
       ))}
     </div>
   );

@@ -93,7 +93,10 @@ const SignupForm = () => {
       return; // Exit function, preventing submission
     }
 
-    // If no errors, proceed with submission
+    // Save the email to localStorage
+    localStorage.setItem("userEmail", formData.email);
+
+    // Proceed with submission
     alert("Form submitted successfully");
 
     fetch("http://localhost:3000/submit", {
@@ -105,6 +108,7 @@ const SignupForm = () => {
       .then((data) => console.log(data))
       .catch((error) => console.error("Error:", error));
   };
+
   const inputStyle = {
     width: "100%",
     height: "48px",

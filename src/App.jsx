@@ -8,28 +8,38 @@ import { PostProvider } from "./context/PostContext";
 import { BookmarkProvider } from "./context/BookmarkContext";
 import Homepage from "./pages/Homepage";
 import ProfilePage from "./pages/ProfilePage";
+import { GoalProvider } from "./context/GoalProvider";
+import { ResonanceProvider } from "./context/ResonanceContext";
 function App() {
   return (
     <UserProvider>
-      <BookmarkProvider>
-        <PostProvider>
-          <Router>
-            <Routes>
-              <Route
-                path="/*"
-                element={
-                  <>
-                    <IndividualSignUp />
-                  </>
-                }
-              />
-              <Route path="/Practitioner/*" element={<PractitionerSignUp />} />
-              <Route path="/Homepage" element={<Homepage />} />
-              <Route path="/Profile/*" element={<ProfilePage />} />
-            </Routes>
-          </Router>
-        </PostProvider>
-      </BookmarkProvider>
+      <GoalProvider>
+        <ResonanceProvider>
+          <BookmarkProvider>
+            <PostProvider>
+              <Router>
+                <Routes>
+                  <Route
+                    path="/*"
+                    element={
+                      <>
+                        <IndividualSignUp />
+                        {/* <MoodTracker /> */}
+                      </>
+                    }
+                  />
+                  <Route
+                    path="/Practitioner/*"
+                    element={<PractitionerSignUp />}
+                  />
+                  <Route path="/Homepage" element={<Homepage />} />
+                  <Route path="/Profile/*" element={<ProfilePage />} />
+                </Routes>
+              </Router>
+            </PostProvider>
+          </BookmarkProvider>
+        </ResonanceProvider>
+      </GoalProvider>
     </UserProvider>
   );
 }
