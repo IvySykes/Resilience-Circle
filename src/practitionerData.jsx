@@ -10,6 +10,13 @@ export const practitioner = [
     profilePicture: Amanda,
     email: "amanda@example.com",
     password: "abAB12!@",
-    availableSlots: ["10:00 AM", "11:00 AM", "2:00 PM"],
+    availableSlots: [
+      "09:00 AM",
+      "10:00 AM",
+      "11:00 AM",
+      "2:00 PM",
+      "3:00 PM",
+      "4:00 PM",
+    ],
   },
 ];

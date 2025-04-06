@@ -8,6 +8,7 @@ import Navbar from "../components/Navbar.jsx";
 import LeftSidebar from "../components/LeftSidebar";
 import PractiProfileCard from "../components/PractiProfileCard";
 import PractiProfileNavigation from "../components/PractiProfileNavigation.jsx";
+import Scheduling from "../components/Scheduling.jsx";
 const ProfileLayout = ({ self }) => {
   console.log("Rendering ProfileLayout");
   return (
@@ -24,7 +25,7 @@ const ProfileLayout = ({ self }) => {
           paddingTop: "120px",
         }}
       >
-        <PractiProfileCard />
+        <PractiProfileCard isSelf={self} />
         <div style={{ display: "flex", gap: "24px" }}>
           <div
             style={{ display: "flex", flexDirection: "column", gap: "24px" }}
@@ -32,7 +33,18 @@ const ProfileLayout = ({ self }) => {
             <PractiProfileNavigation isSelf={self} />
             <Outlet /> {/* This will render the nested routes */}
           </div>
-          {/* <MoodTracker /> */}
+          {self ? (
+            <Scheduling isSelf={self} />
+          ) : (
+            <Scheduling
+              isSelf={self}
+              userData={{
+                id: "user-1",
+                name: "Alice",
+                email: "alice@email.com",
+              }}
+            />
+          )}
         </div>
       </div>
     </div>

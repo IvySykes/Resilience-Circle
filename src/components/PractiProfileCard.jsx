@@ -2,7 +2,7 @@ import React from "react";
 import { practitioner } from "../practitionerData.jsx";
 import MultiButton from "./MultiButton.jsx";
 import { EllipsisHorizontalIcon } from "@heroicons/react/24/outline";
-const PractiProfileCard = () => {
+const PractiProfileCard = ({ isSelf }) => {
   const Amanda = practitioner[0];
   return (
     <div
@@ -89,7 +89,9 @@ const PractiProfileCard = () => {
               gap: "16px",
             }}
           >
-            <MultiButton text="Edit" variant="outline" size="small" />
+            {isSelf && (
+              <MultiButton text="Edit" variant="outline" size="small" />
+            )}
             <EllipsisHorizontalIcon
               style={{
                 width: "28px",
