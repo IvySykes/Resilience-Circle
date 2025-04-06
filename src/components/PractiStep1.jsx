@@ -223,31 +223,33 @@ const PractiStep1 = () => {
             </div>
             <SignupViolet />
           </div>
-          <div style={{ width: 325, textAlign: "center" }}>
-            <span
-              style={{
-                color: "#08262B",
-                fontSize: 14,
-                fontFamily: "DM Sans",
-                fontWeight: 400,
-                lineHeight: "21px", // Ensure it's correctly formatted
-              }}
-            >
-              Already have an account?
-            </span>
-            <span
-              style={{
-                color: "#08262B",
-                fontSize: 14,
-                fontFamily: "DM Sans",
-                fontWeight: 600,
-                textDecoration: "underline",
-                lineHeight: "21px", // Consistent formatting
-              }}
-            >
-              Login
-            </span>
-          </div>
+          <Link to="/PractitionerLogin">
+            <div style={{ width: 325, textAlign: "center", cursor: "pointer" }}>
+              <span
+                style={{
+                  color: "#08262B",
+                  fontSize: 14,
+                  fontFamily: "DM Sans",
+                  fontWeight: 400,
+                  lineHeight: "21px", // Ensure it's correctly formatted
+                }}
+              >
+                Already have an account?
+              </span>
+              <span
+                style={{
+                  color: "#08262B",
+                  fontSize: 14,
+                  fontFamily: "DM Sans",
+                  fontWeight: 600,
+                  textDecoration: "underline",
+                  lineHeight: "21px", // Consistent formatting
+                }}
+              >
+                Login
+              </span>
+            </div>
+          </Link>
         </div>
       </div>
     </div>

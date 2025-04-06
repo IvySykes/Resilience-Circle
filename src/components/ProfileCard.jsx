@@ -49,9 +49,6 @@ const ProfileCard = () => {
         gap: "24px",
         borderRadius: "24px",
         background: "var(--Gray, #E6E6EE)",
-        // position: "absolute",
-        // top: "120px",
-        // left: "533px",
       }}
     >
       <img

@@ -1,12 +1,14 @@
 import { useState, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import SelectTags from "./SelectTags";
 import { XMarkIcon, PhotoIcon } from "@heroicons/react/24/outline";
-import { useUser } from "../context/UserContext";
 import MultiButton from "./MultiButton";
 import { usePost } from "../context/PostContext";
+import { usePractitionerPost } from "../context/PractitionerPostContext";
 const PostModal = ({ onClose }) => {
-  const { user } = useUser();
+  const location = useLocation();
   const { addPost } = usePost();
+  const { addPractitionerPost } = usePractitionerPost();
   const fileInputRef = useRef(null);
   const [caption, setCaption] = useState("");
   const [images, setImages] = useState([]);
@@ -17,7 +19,12 @@ const PostModal = ({ onClose }) => {
     const imageUrls = files.map((file) => URL.createObjectURL(file));
     setImages([...images, ...imageUrls]);
   };
-
+  const isPractitioner = [
+    "/HomepagePractitioner",
+    "/MyProfile/Posts",
+    "/MyProfile/Communities",
+    "/MyProfile/Bookmarks",
+  ].includes(location.pathname);
   const handlePost = () => {
     // Create a new post object
     const newPost = {
@@ -32,7 +39,11 @@ const PostModal = ({ onClose }) => {
     };
 
     // Add the post to the profile page (or any relevant pages)
-    addPost(newPost);
+    if (isPractitioner) {
+      addPractitionerPost(newPost);
+    } else {
+      addPost(newPost);
+    }
     onClose(); // Close the modal after posting
   };
 
@@ -97,47 +108,7 @@ const PostModal = ({ onClose }) => {
                 alignItems: "center",
                 gap: "16px",
               }}
-            >
-              <img
-                src={user.avatar?.url || ""}
-                alt="Profile Picture"
-                style={{ width: "40px", height: "40px", borderRadius: "100%" }}
-              />
-              <div
-                style={{ display: "flex", alignItems: "center", gap: "8px" }}
-              >
-                <span
-                  style={{
-                    color: "var(--Black, rgba(0, 0, 0, 0.80))",
-                    fontFamily: "DM Sans",
-                    fontSize: "20px",
-                    fontWeight: "600",
-                    lineHeight: "30px",
-                  }}
-                >
-                  Jane Doe
-                </span>
-                <div
-                  style={{
-                    width: "6px",
-                    height: "6px",
-                    borderRadius: "100%",
-                    background: "var(--Black, rgba(0, 0, 0, 0.80))",
-                  }}
-                ></div>
-                <span
-                  style={{
-                    color: "var(--Dark-Gray, #4f4e4e)",
-                    fontFamily: "DM Sans",
-                    fontSize: "16px",
-                    fontWeight: "400",
-                    lineHeight: "24px",
-                  }}
-                >
-                  Just now
-                </span>
-              </div>
-            </div>
+            ></div>
             <button
               onClick={onClose}
               style={{

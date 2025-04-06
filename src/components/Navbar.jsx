@@ -1,9 +1,12 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import logo from "../images/logo.webp";
 import { useUser } from "../context/UserContext";
 import SearchBar from "./SearchBar";
-const Navbar = () => {
+import Amanda from "../images/Amanda.svg";
+const Navbar = ({ isSelf }) => {
+  const location = useLocation();
   const { user } = useUser();
   const handleSearch = (value) => {
     setSearchQuery(value);
@@ -113,7 +116,23 @@ const Navbar = () => {
               }}
             >
               <NavLink
-                to="/Homepage"
+                to={
+                  isSelf
+                    ? [
+                        "/MyProfile/Posts",
+                        "/MyProfile/Communities",
+                        "/MyProfile/Bookmarks",
+                      ].includes(location.pathname)
+                      ? "/HomepagePractitioner"
+                      : "/Homepage"
+                    : [
+                        "/AmandaProfile/Posts",
+                        "/AmandaProfile/Communities",
+                        "/AmandaProfile/Bookmarks",
+                      ].includes(location.pathname)
+                    ? "/Homepage"
+                    : "/HomepagePractitioner"
+                }
                 style={({ isActive }) => ({
                   width: "100%",
                   height: "100%",
@@ -258,7 +277,23 @@ const Navbar = () => {
             >
               <SearchBar onSearch={handleSearch} />
               <NavLink
-                to="/Profile"
+                to={
+                  isSelf
+                    ? [
+                        "/MyProfile/Posts",
+                        "/MyProfile/Communities",
+                        "/MyProfile/Bookmarks",
+                      ].includes(location.pathname)
+                      ? "/MyProfile"
+                      : "/Profile"
+                    : [
+                        "/AmandaProfile/Posts",
+                        "/AmandaProfile/Communities",
+                        "/AmandaProfile/Bookmarks",
+                      ].includes(location.pathname)
+                    ? "/Profile"
+                    : "/MyProfile"
+                }
                 style={({ isActive }) => ({
                   display: "inline-block",
                   borderRadius: "50%",
@@ -267,7 +302,23 @@ const Navbar = () => {
                 {({ isActive }) => (
                   <div>
                     <img
-                      src={user.avatar?.url || ""}
+                      src={
+                        isSelf
+                          ? [
+                              "/MyProfile/Posts",
+                              "/MyProfile/Communities",
+                              "/MyProfile/Bookmarks",
+                            ].includes(location.pathname)
+                            ? Amanda
+                            : user.avatar?.url
+                          : [
+                              "/AmandaProfile/Posts",
+                              "/AmandaProfile/Communities",
+                              "/AmandaProfile/Bookmarks",
+                            ].includes(location.pathname)
+                          ? user.avatar?.url
+                          : Amanda
+                      }
                       alt="User Avatar"
                       style={{
                         width: "48px",

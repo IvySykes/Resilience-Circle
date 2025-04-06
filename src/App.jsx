@@ -1,4 +1,3 @@
-import { useState } from "react";
 import "./App.css";
 import IndividualSignUp from "./pages/IndividualSignUp";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
@@ -10,6 +9,9 @@ import Homepage from "./pages/Homepage";
 import ProfilePage from "./pages/ProfilePage";
 import { GoalProvider } from "./context/GoalProvider";
 import { ResonanceProvider } from "./context/ResonanceContext";
+import PractitionerLogin from "./components/PractitionerLogin";
+import PractitionerProfilePage from "./pages/PractitionerProfilePage";
+import { PractitionerPostProvider } from "./context/PractitionerPostContext";
 function App() {
   return (
     <UserProvider>
@@ -17,25 +19,45 @@ function App() {
         <ResonanceProvider>
           <BookmarkProvider>
             <PostProvider>
-              <Router>
-                <Routes>
-                  <Route
-                    path="/*"
-                    element={
-                      <>
-                        <IndividualSignUp />
-                        {/* <MoodTracker /> */}
-                      </>
-                    }
-                  />
-                  <Route
-                    path="/Practitioner/*"
-                    element={<PractitionerSignUp />}
-                  />
-                  <Route path="/Homepage" element={<Homepage />} />
-                  <Route path="/Profile/*" element={<ProfilePage />} />
-                </Routes>
-              </Router>
+              <PractitionerPostProvider>
+                <Router>
+                  <Routes>
+                    <Route
+                      path="/*"
+                      element={
+                        <>
+                          <IndividualSignUp />
+                        </>
+                      }
+                    />
+                    <Route
+                      path="/Practitioner/*"
+                      element={<PractitionerSignUp />}
+                    />
+                    <Route
+                      path="/PractitionerLogin"
+                      element={<PractitionerLogin />}
+                    />
+                    <Route
+                      path="/Homepage"
+                      element={<Homepage self={true} />}
+                    />
+                    <Route
+                      path="/HomepagePractitioner"
+                      element={<Homepage self={false} />}
+                    />
+                    <Route path="/Profile/*" element={<ProfilePage />} />
+                    <Route
+                      path="/MyProfile/*"
+                      element={<PractitionerProfilePage self={true} />}
+                    />
+                    <Route
+                      path="/AmandaProfile/*"
+                      element={<PractitionerProfilePage self={false} />}
+                    />
+                  </Routes>
+                </Router>
+              </PractitionerPostProvider>
             </PostProvider>
           </BookmarkProvider>
         </ResonanceProvider>

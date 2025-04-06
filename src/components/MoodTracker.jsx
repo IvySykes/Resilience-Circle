@@ -113,6 +113,7 @@ export default function MoodTracker() {
         display: "flex",
         flexDirection: "column",
         gap: "24px",
+        height: "fit-content",
       }}
     >
       <p

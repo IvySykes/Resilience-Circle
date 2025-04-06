@@ -15,7 +15,7 @@ const ProfileLayout = () => {
   console.log("Rendering ProfileLayout");
   return (
     <div>
-      <Navbar />
+      <Navbar isSelf={true} />
       <LeftSidebar />
       <div
         style={{
@@ -57,9 +57,6 @@ const ProfilePage = () => {
             <div
               style={{
                 width: "430px",
-                // position: "absolute",
-                // left: "533px",
-                // top: "446px",
               }}
             >
               <div

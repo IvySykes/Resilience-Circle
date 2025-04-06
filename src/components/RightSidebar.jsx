@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { ChatBubbleOvalLeftEllipsisIcon } from "@heroicons/react/24/outline";
 import MultiButton from "./MultiButton";
 import Amanda from "../images/Amanda.svg";
@@ -183,9 +184,21 @@ const RightSidebar = () => {
             alignSelf: "stretch",
           }}
         >
-          {cardsData.map((card, index) => (
-            <Card key={index} {...card} />
-          ))}
+          {cardsData.map((card, index) => {
+            const cardComponent = <Card key={index} {...card} />;
+
+            return card.name === "Amanda Thorn" ? (
+              <Link
+                to="/AmandaProfile"
+                key={index}
+                style={{ textDecoration: "none", color: "inherit" }}
+              >
+                {cardComponent}
+              </Link>
+            ) : (
+              cardComponent
+            );
+          })}
         </div>
       </div>
     </div>
