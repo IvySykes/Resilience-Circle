@@ -5,9 +5,23 @@ import { getBookings, setBookings } from "../utils/bookingStorage";
 const Scheduling = ({ isSelf, userData }) => {
   const [bookings, setLocalBookings] = useState({});
   const profile = practitioner[0]; // Use routing/dynamic loading for multiple
-
+  const [user, setUser] = useState({ username: "", email: "" });
   useEffect(() => {
     setLocalBookings(getBookings());
+    const email = localStorage.getItem("userEmail"); // retrieve stored email
+
+    if (email) {
+      fetch(`http://localhost:3000/Profile/Posts?email=${email}`)
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.username && data.email) {
+            setUser({ username: data.username, email: data.email });
+          } else {
+            console.error("User data incomplete or not found.");
+          }
+        })
+        .catch((err) => console.error("Error fetching user:", err));
+    }
   }, []);
 
   const handleBookSlot = (slot) => {
@@ -22,9 +36,9 @@ const Scheduling = ({ isSelf, userData }) => {
       [profile.id]: {
         ...current[profile.id],
         [slot]: {
-          bookedBy: userData.id,
-          name: userData.name,
-          email: userData.email,
+          bookedBy: user.id,
+          name: user.username,
+          email: user.email,
         },
       },
     };
