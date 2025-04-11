@@ -1,4 +1,6 @@
 import { useState, useContext } from "react";
+import { useBookmarkState } from "../utils/useBookmarkState";
+import { useLocation } from "react-router-dom";
 import { useResonance } from "../context/ResonanceContext";
 import {
   StarIcon,
@@ -12,6 +14,7 @@ import MultiButton from "./MultiButton";
 import ShareButton from "./ShareButton";
 import Tag from "./Tag";
 import { useBookmark } from "../context/BookmarkContext";
+import { usePractitionerBookmark } from "../context/PractitionerBookmarkContext";
 const filledLotusIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -50,8 +53,22 @@ const PostCard = ({ postId, post, imageWidth = "100%" }) => {
   const [shares, setShares] = useState(post?.shares || 0);
   const [starred, setStarred] = useState(false);
   const [currentImage, setCurrentImage] = useState(0);
-  const { bookmarkedPosts, toggleBookmark } = useBookmark();
-  const isBookmarked = bookmarkedPosts.some((p) => p.id === post.id);
+  const { isBookmarked, toggle } = useBookmarkState(post);
+  // const location = useLocation();
+  // const { bookmarkedPosts, toggleBookmark } = useBookmark();
+  // const { practitionerBookmarkedPosts, togglePractitionerBookmark } =
+  //   usePractitionerBookmark();
+  // let isBookmarked = false;
+  // let toggle = () => {};
+
+  // if (location.pathname === "/Homepage") {
+  //   isBookmarked = bookmarkedPosts.some((p) => p.id === post.id);
+  //   toggle = () => toggleBookmark(post);
+  // } else if (location.pathname === "/HomepagePractitioner") {
+  //   isBookmarked = practitionerBookmarkedPosts.some((p) => p.id === post.id);
+  //   toggle = () => togglePractitionerBookmark(post);
+  // }
+
   return (
     <div
       style={{
@@ -391,10 +408,7 @@ const PostCard = ({ postId, post, imageWidth = "100%" }) => {
                 {shares}
               </span>
             </div>
-            <div
-              onClick={() => toggleBookmark(post)}
-              style={{ cursor: "pointer" }}
-            >
+            <div onClick={toggle} style={{ cursor: "pointer" }}>
               {isBookmarked ? (
                 <BookmarkIcon
                   style={{

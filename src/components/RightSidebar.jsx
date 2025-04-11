@@ -106,12 +106,12 @@ const Card = React.memo(({ name, text, image, description }) => {
           </p>
         </div>
       </div>
-      <MultiButton
+      {/* <MultiButton
         icon={ChatBubbleOvalLeftEllipsisIcon}
         onlyIcon={true}
         variant="outline"
         size="extrasmall"
-      />
+      /> */}
     </div>
   );
 });

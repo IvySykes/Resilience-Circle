@@ -9,6 +9,8 @@ import LeftSidebar from "../components/LeftSidebar";
 import PractiProfileCard from "../components/PractiProfileCard";
 import PractiProfileNavigation from "../components/PractiProfileNavigation.jsx";
 import Scheduling from "../components/Scheduling.jsx";
+import { usePractitionerBookmark } from "../context/PractitionerBookmarkContext.jsx";
+import PostCard from "../components/PostCard.jsx";
 const ProfileLayout = ({ self }) => {
   console.log("Rendering ProfileLayout");
   return (
@@ -33,18 +35,7 @@ const ProfileLayout = ({ self }) => {
             <PractiProfileNavigation isSelf={self} />
             <Outlet /> {/* This will render the nested routes */}
           </div>
-          {self ? (
-            <Scheduling isSelf={self} />
-          ) : (
-            <Scheduling
-              isSelf={self}
-              userData={{
-                id: "user-1",
-                name: "Alice",
-                email: "alice@email.com",
-              }}
-            />
-          )}
+          {self ? <Scheduling isSelf={self} /> : <Scheduling isSelf={self} />}
         </div>
       </div>
     </div>
@@ -53,6 +44,7 @@ const ProfileLayout = ({ self }) => {
 const PractitionerProfilePage = ({ self }) => {
   const { practitionerPosts } = usePractitionerPost();
   const [currentImage, setCurrentImage] = useState(0);
+  const { practitionerBookmarkedPosts } = usePractitionerBookmark();
   return (
     <Routes>
       <Route path="/" element={<ProfileLayout self={self} />}>
@@ -251,7 +243,32 @@ const PractitionerProfilePage = ({ self }) => {
           }
         />
         <Route path="Communities" element={<></>} />
-        <Route path="Bookmarks" element={<></>} />
+        <Route
+          path="Bookmarks"
+          element={
+            <div
+              style={{
+                width: "430px",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "16px",
+                }}
+              >
+                {practitionerBookmarkedPosts.length === 0 ? (
+                  <p>No bookmarks yet.</p>
+                ) : (
+                  practitionerBookmarkedPosts.map((post) => (
+                    <PostCard key={post.id} post={post} />
+                  ))
+                )}
+              </div>
+            </div>
+          }
+        />
       </Route>
     </Routes>
   );

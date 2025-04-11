@@ -12,57 +12,60 @@ import { ResonanceProvider } from "./context/ResonanceContext";
 import PractitionerLogin from "./components/PractitionerLogin";
 import PractitionerProfilePage from "./pages/PractitionerProfilePage";
 import { PractitionerPostProvider } from "./context/PractitionerPostContext";
+import { PractitionerBookmarkProvider } from "./context/PractitionerBookmarkContext";
 function App() {
   return (
-    <UserProvider>
-      <GoalProvider>
-        <ResonanceProvider>
-          <BookmarkProvider>
-            <PostProvider>
-              <PractitionerPostProvider>
-                <Router>
-                  <Routes>
-                    <Route
-                      path="/*"
-                      element={
-                        <>
-                          <IndividualSignUp />
-                        </>
-                      }
-                    />
-                    <Route
-                      path="/Practitioner/*"
-                      element={<PractitionerSignUp />}
-                    />
-                    <Route
-                      path="/PractitionerLogin"
-                      element={<PractitionerLogin />}
-                    />
-                    <Route
-                      path="/Homepage"
-                      element={<Homepage self={true} />}
-                    />
-                    <Route
-                      path="/HomepagePractitioner"
-                      element={<Homepage self={false} />}
-                    />
-                    <Route path="/Profile/*" element={<ProfilePage />} />
-                    <Route
-                      path="/MyProfile/*"
-                      element={<PractitionerProfilePage self={true} />}
-                    />
-                    <Route
-                      path="/AmandaProfile/*"
-                      element={<PractitionerProfilePage self={false} />}
-                    />
-                  </Routes>
-                </Router>
-              </PractitionerPostProvider>
-            </PostProvider>
-          </BookmarkProvider>
-        </ResonanceProvider>
-      </GoalProvider>
-    </UserProvider>
+    <PractitionerBookmarkProvider>
+      <UserProvider>
+        <GoalProvider>
+          <ResonanceProvider>
+            <BookmarkProvider>
+              <PostProvider>
+                <PractitionerPostProvider>
+                  <Router>
+                    <Routes>
+                      <Route
+                        path="/*"
+                        element={
+                          <>
+                            <IndividualSignUp />
+                          </>
+                        }
+                      />
+                      <Route
+                        path="/Practitioner/*"
+                        element={<PractitionerSignUp />}
+                      />
+                      <Route
+                        path="/PractitionerLogin"
+                        element={<PractitionerLogin />}
+                      />
+                      <Route
+                        path="/Homepage"
+                        element={<Homepage self={true} />}
+                      />
+                      <Route
+                        path="/HomepagePractitioner"
+                        element={<Homepage self={false} />}
+                      />
+                      <Route path="/Profile/*" element={<ProfilePage />} />
+                      <Route
+                        path="/MyProfile/*"
+                        element={<PractitionerProfilePage self={true} />}
+                      />
+                      <Route
+                        path="/AmandaProfile/*"
+                        element={<PractitionerProfilePage self={false} />}
+                      />
+                    </Routes>
+                  </Router>
+                </PractitionerPostProvider>
+              </PostProvider>
+            </BookmarkProvider>
+          </ResonanceProvider>
+        </GoalProvider>
+      </UserProvider>
+    </PractitionerBookmarkProvider>
   );
 }
 

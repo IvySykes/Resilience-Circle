@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { practitioner } from "../practitionerData";
 import { getBookings, setBookings } from "../utils/bookingStorage";
 
-const Scheduling = ({ isSelf, userData }) => {
+const Scheduling = ({ isSelf }) => {
   const [bookings, setLocalBookings] = useState({});
   const profile = practitioner[0]; // Use routing/dynamic loading for multiple
   const [user, setUser] = useState({ username: "", email: "" });
