@@ -1,11 +1,62 @@
-import React from "react";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Signup from "./Signup";
 import myIcon1 from "../images/Google.svg";
 import myIcon2 from "../images/Facebook.svg";
 import myIcon3 from "../images/Apple.svg";
 import { Link } from "react-router-dom";
-// import { SignInButton, ClerkLoaded } from "@clerk/clerk-react";
+import { auth, provider, signInWithPopup } from "../firebase"; // 👈 import your Firebase things
 const IndiStep1 = () => {
+  const [user, setUser] = useState(null); // 👈 store logged in user info
+  const navigate = useNavigate(); // 👈 for navigation after login
+  // const handleGoogleLogin = async () => {
+  //   try {
+  //     const result = await signInWithPopup(auth, provider);
+  //     const loggedInUser = result.user;
+  //     console.log("User ID:", loggedInUser.uid);
+  //     console.log("User Name:", loggedInUser.displayName);
+  //     console.log("User Email:", loggedInUser.email);
+  //     setUser(loggedInUser);
+  //     navigate("/step-2");
+  //     // 🔥 Later: send user.uid or other info to your database if you want
+  //   } catch (error) {
+  //     console.error("Google login error:", error.message);
+  //   }
+  // };
+  const handleGoogleLogin = async () => {
+    try {
+      const result = await signInWithPopup(auth, provider);
+      const loggedInUser = result.user;
+      console.log("User ID:", loggedInUser.uid);
+      console.log("User Name:", loggedInUser.displayName);
+      console.log("User Email:", loggedInUser.email);
+
+      // Here we ensure the user details are consistent and updated
+      const userData = {
+        email: loggedInUser.email, // Extracting email
+        username: loggedInUser.displayName || "", // If no name, default to empty string
+        password: "yuKN10*!", // Password is not needed for Google login, but you can set it to empty or a default value
+      };
+
+      // Set the user state for later use
+      setUser(loggedInUser);
+
+      // Make API call to backend with user data (email and name)
+      const response = await fetch("http://localhost:3000/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(userData), // Send email and name
+      });
+
+      const data = await response.json();
+      console.log("Response from server:", data);
+
+      // Navigate after successful submission to next step
+      navigate("/step-2");
+    } catch (error) {
+      console.error("Google login error:", error.message);
+    }
+  };
   return (
     <div>
       <div
@@ -124,6 +175,7 @@ const IndiStep1 = () => {
                 }}
               >
                 <div
+                  onClick={handleGoogleLogin}
                   style={{
                     display: "flex",
                     padding: 11,
@@ -138,14 +190,6 @@ const IndiStep1 = () => {
                   }}
                 >
                   <img src={myIcon1} style={{ width: 24, height: 24 }}></img>
-                  {/* <GoogleOneTap /> */}
-                  {/* <ClerkLoaded>
-                                <SignInButton
-                                strategy="oauth_google"
-                                redirectUrl="/dashboard"
-                                mode="modal" // "redirect" is also an option
-                                />
-                            </ClerkLoaded> */}
                 </div>
                 <div
                   style={{

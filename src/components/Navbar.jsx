@@ -50,7 +50,7 @@ const Navbar = ({ isSelf }) => {
               width: "143px",
               height: "143px",
               borderRadius: "100%",
-              background: "rgba(211, 189, 255, 0.56",
+              background: "rgba(211, 189, 255, 0.56)",
               position: "absolute",
               top: "-14px",
               left: "918px",

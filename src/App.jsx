@@ -1,4 +1,5 @@
 import "./App.css";
+import Footer from "./components/Footer";
 import IndividualSignUp from "./pages/IndividualSignUp";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import PractitionerSignUp from "./pages/PractitionerSignUp";
@@ -58,6 +59,7 @@ function App() {
                         element={<PractitionerProfilePage self={false} />}
                       />
                     </Routes>
+                    <Footer />
                   </Router>
                 </PractitionerPostProvider>
               </PostProvider>
