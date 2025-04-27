@@ -20,6 +20,7 @@ const Navbar = ({ isSelf }) => {
         left: "50%",
         transform: "translateX(-50%)",
         zIndex: "1",
+        width: "100vw",
       }}
     >
       <div
@@ -29,7 +30,6 @@ const Navbar = ({ isSelf }) => {
           alignItems: "flex-start",
           margin: "auto",
           width: "93.5%",
-          maxWidth: "1400px",
         }}
       >
         <div
@@ -44,6 +44,7 @@ const Navbar = ({ isSelf }) => {
             alignSelf: "stretch",
             position: "relative",
             overflow: "hidden",
+            borderRadius: "16px",
           }}
         >
           <div
@@ -99,8 +100,6 @@ const Navbar = ({ isSelf }) => {
               borderRadius: "16px",
               background: "rgba(230, 230, 238, 0.40)",
               backdropFilter: "blur(50px)",
-              width: "93.5%",
-              maxWidth: "1400px",
             }}
           >
             <div>
