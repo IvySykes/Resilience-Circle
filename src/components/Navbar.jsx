@@ -170,7 +170,7 @@ const Navbar = ({ isSelf }) => {
                 )}
               </NavLink>
               <NavLink
-                to="/#"
+                to="/Community"
                 style={({ isActive }) => ({
                   width: "100%",
                   height: "100%",
@@ -203,7 +203,7 @@ const Navbar = ({ isSelf }) => {
                 )}
               </NavLink>
               <NavLink
-                // to="/Journaling"
+                to="/Journaling"
                 style={({ isActive }) => ({
                   width: "100%",
                   height: "100%",
@@ -236,7 +236,7 @@ const Navbar = ({ isSelf }) => {
                 )}
               </NavLink>
               <NavLink
-                // to="/Activities"
+                to="/Activities"
                 style={({ isActive }) => ({
                   width: "100%",
                   height: "100%",
@@ -333,9 +333,7 @@ const Navbar = ({ isSelf }) => {
                   </div>
                 )}
               </NavLink>
-              <NavLink
-              // to="/Chats"
-              >
+              <NavLink to="/Chats">
                 <div
                   style={{
                     width: "100%",
@@ -367,9 +365,7 @@ const Navbar = ({ isSelf }) => {
                   </div>
                 </div>
               </NavLink>
-              <NavLink
-              // to="/Notifications"
-              >
+              <NavLink to="/Notifications">
                 <div
                   style={{
                     width: "100%",
