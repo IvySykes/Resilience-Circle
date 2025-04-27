@@ -25,10 +25,11 @@ const Navbar = ({ isSelf }) => {
       <div
         style={{
           display: "flex",
-          width: "1400px",
           flexDirection: "column",
           alignItems: "flex-start",
           margin: "auto",
+          width: "93.5%",
+          maxWidth: "1400px",
         }}
       >
         <div
@@ -93,12 +94,13 @@ const Navbar = ({ isSelf }) => {
             style={{
               display: "flex",
               padding: "8px 12px",
-              width: "1400px",
               justifyContent: "space-between",
               alignItems: "center",
               borderRadius: "16px",
               background: "rgba(230, 230, 238, 0.40)",
               backdropFilter: "blur(50px)",
+              width: "93.5%",
+              maxWidth: "1400px",
             }}
           >
             <div>
