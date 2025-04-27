@@ -10,7 +10,7 @@ const Footer = () => {
           flexDirection: "column",
           alignItems: "flex-start",
           justifyContent: "center",
-          margin: "auto",
+          margin: "40px auto 0px auto",
         }}
       >
         <div
