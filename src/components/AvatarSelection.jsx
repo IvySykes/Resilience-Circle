@@ -1,8 +1,18 @@
-import { useState } from "react";
-import avatars from "../utils/importAvatars"; // Dynamically import avatars
+import { useState, useEffect } from "react";
+import { avatars, loadAvatars } from "../utils/importAvatars"; // Dynamically import avatars
 import { useUser } from "../context/UserContext";
 const AvatarSelection = () => {
   const { user, updateAvatar } = useUser();
+  const [loadedAvatars, setLoadedAvatars] = useState([]);
+  useEffect(() => {
+    async function fetchAvatars() {
+      await loadAvatars();
+      console.log(avatars); // See the compressed avatars
+      setLoadedAvatars(avatars); // Store in local state
+    }
+
+    fetchAvatars();
+  }, []);
   return (
     <div
       style={{
@@ -52,7 +62,7 @@ const AvatarSelection = () => {
           justifyContent: "center",
         }}
       >
-        {avatars.map((avatarImg, index) => (
+        {loadedAvatars.map((avatarImg, index) => (
           <div
             key={index}
             onClick={() => updateAvatar(avatarImg)}

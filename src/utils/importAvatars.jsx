@@ -27,5 +27,17 @@ async function importAll() {
 }
 
 // Export avatars after compression
-const avatars = await importAll();
-export default avatars;
+// const avatars = await importAll();
+// export default avatars;
+
+// Initialize avatars variable
+let avatars = [];
+
+// Load avatars asynchronously
+async function loadAvatars() {
+  avatars = await importAll();
+}
+
+loadAvatars(); // Start loading immediately
+
+export { avatars, loadAvatars };
