@@ -6,7 +6,7 @@ const Footer = () => {
       <div
         style={{
           display: "flex",
-          width: "1400px",
+          width: "93.5%",
           flexDirection: "column",
           alignItems: "flex-start",
           justifyContent: "center",
