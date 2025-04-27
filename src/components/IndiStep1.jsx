@@ -183,8 +183,9 @@ const IndiStep1 = () => {
                   style={{
                     display: "flex",
                     padding: 12,
+                    width: 325,
                     cursor: "pointer",
-                    justifyContent: "center",
+                    justifyContent: "flex-start",
                     alignItems: "center",
                     gap: 8,
                     borderRadius: 12,
