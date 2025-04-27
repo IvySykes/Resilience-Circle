@@ -182,7 +182,7 @@ const IndiStep1 = () => {
                   onClick={handleGoogleLogin}
                   style={{
                     display: "flex",
-                    padding: 11,
+                    padding: 12,
                     cursor: "pointer",
                     justifyContent: "center",
                     alignItems: "center",
@@ -193,9 +193,22 @@ const IndiStep1 = () => {
                       "radial-gradient(44.64% 52.08% at 50% 93.75%, rgba(168, 218, 255, 0.32) 0%, rgba(168, 218, 255, 0.00) 100%), radial-gradient(50% 66.67% at 50% 0%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.00) 100%), radial-gradient(75.52% 151.04% at 50% 0%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.00) 100%)",
                   }}
                 >
+                  <p
+                    style={{
+                      color: "var(--Black, rgba(0, 0, 0, 0.80))",
+                      /* 16px-Medium */
+                      fontFamily: "DM Sans",
+                      fontSize: "16px",
+                      fontStyle: "normal",
+                      fontWeight: "500",
+                      lineHeight: "24px",
+                    }}
+                  >
+                    Sign In using Google
+                  </p>
                   <img src={myIcon1} style={{ width: 24, height: 24 }}></img>
                 </div>
-                <div
+                {/* <div
                   style={{
                     display: "flex",
                     padding: 11,
@@ -226,7 +239,7 @@ const IndiStep1 = () => {
                   }}
                 >
                   <img src={myIcon3} style={{ width: 24, height: 24 }}></img>
-                </div>
+                </div> */}
               </div>
               <div style={{ width: 230, height: 20, position: "relative" }}>
                 <div

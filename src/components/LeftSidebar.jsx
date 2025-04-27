@@ -96,7 +96,7 @@ const LeftSidebar = () => {
         alignItems: "flex-start",
         gap: "16px",
         position: "fixed",
-        left: "6.5%",
+        left: "4.5%",
         top: "120px",
         zIndex: "10",
       }}

@@ -149,7 +149,7 @@ const RightSidebar = () => {
         alignItems: "flex-start",
         gap: "16px",
         position: "fixed",
-        right: "120px",
+        right: "4.5%",
         top: "120px",
       }}
     >
