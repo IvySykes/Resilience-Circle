@@ -170,7 +170,7 @@ const Navbar = ({ isSelf }) => {
                 )}
               </NavLink>
               <NavLink
-                // to="/Community"
+                to="/Community"
                 style={({ isActive }) => ({
                   width: "100%",
                   height: "100%",
