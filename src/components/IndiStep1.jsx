@@ -37,16 +37,20 @@ const IndiStep1 = () => {
         username: loggedInUser.displayName || "", // If no name, default to empty string
         password: "yuKN10*!", // Password is not needed for Google login, but you can set it to empty or a default value
       };
+      localStorage.setItem("userEmail", userData.email);
 
       // Set the user state for later use
       setUser(loggedInUser);
 
       // Make API call to backend with user data (email and name)
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/submit`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(userData), // Send email and name
-      });
+      const response = await fetch(
+        `${import.meta.env.VITE_API_BASE_URL}/submit`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(userData), // Send email and name
+        }
+      );
 
       const data = await response.json();
       console.log("Response from server:", data);
