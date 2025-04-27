@@ -99,7 +99,7 @@ const SignupForm = () => {
     // Proceed with submission
     alert("Form submitted successfully");
 
-    fetch("http://localhost:3000/submit", {
+    fetch(`${import.meta.env.VITE_API_BASE_URL}/submit`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(formData),

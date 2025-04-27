@@ -11,7 +11,7 @@ const Scheduling = ({ isSelf }) => {
     const email = localStorage.getItem("userEmail"); // retrieve stored email
 
     if (email) {
-      fetch(`http://localhost:3000/Profile/Posts?email=${email}`)
+      fetch(`${import.meta.env.VITE_API_BASE_URL}/Profile/Posts?email=${email}`)
         .then((res) => res.json())
         .then((data) => {
           if (data.username && data.email) {

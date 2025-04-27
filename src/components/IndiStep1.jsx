@@ -42,7 +42,7 @@ const IndiStep1 = () => {
       setUser(loggedInUser);
 
       // Make API call to backend with user data (email and name)
-      const response = await fetch("http://localhost:3000/submit", {
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/submit`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(userData), // Send email and name

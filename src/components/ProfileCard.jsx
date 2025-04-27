@@ -30,7 +30,7 @@ const ProfileCard = () => {
       return;
     }
 
-    fetch(`http://localhost:3000/Profile/Posts?email=${email}`)
+    fetch(`${import.meta.env.VITE_API_BASE_URL}/Profile/Posts?email=${email}`)
       .then((res) => res.json())
       .then((data) => {
         setUser({ username: data.username, email: data.email });
