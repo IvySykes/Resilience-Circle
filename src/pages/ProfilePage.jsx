@@ -23,7 +23,7 @@ const ProfileLayout = () => {
           flexDirection: "column",
           gap: "24px",
           width: "794px",
-          margin: "auto auto 40px 533px",
+          margin: "auto auto 40px 35.5%",
           paddingTop: "120px",
         }}
       >
